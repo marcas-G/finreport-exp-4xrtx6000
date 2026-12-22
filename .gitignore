@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.npy
+work_cache/
+models_cache/
+_smoke_work/
+_smoke_results/
+logs/
+data/

@@ -1,0 +1,24 @@
+# Core Deep Learning & Inference (Turing sm_75 / 4x Quadro RTX 6000 24GB compatible)
+# IMPORTANT: Do NOT install `flash-attn` (FlashAttention-2 requires Ampere sm_80+).
+# PyTorch 2.2+ native SDPA (`attn_implementation="sdpa"`) provides linear-memory attention on sm_75 in FP16.
+torch>=2.2.0
+transformers>=4.44.0
+accelerate>=0.33.0
+safetensors>=0.4.3
+sentencepiece>=0.2.0
+tiktoken>=0.7.0
+protobuf>=4.25.0
+
+# Combinatorial Optimization, Sparse/Dense Retrieval & Scientific Computing
+ortools>=9.9.3963
+rank-bm25>=0.2.2
+faiss-cpu>=1.8.0
+numpy>=1.26.0
+scipy>=1.11.0
+
+# Open-Source Checkpoint Auto-Download (Mainland China ModelScope + HF Mirror Failover)
+huggingface_hub>=0.24.0
+modelscope>=1.16.0
+
+# Optional high-throughput TP=2 LLM engine for Qwen2.5-14B-Instruct (falls back to HF accelerate automatically if omitted):
+# vllm>=0.6.3

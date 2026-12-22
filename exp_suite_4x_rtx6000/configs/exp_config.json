@@ -1,0 +1,112 @@
+{
+  "hardware": {
+    "gpu_model": "NVIDIA Quadro RTX 6000 (24GB, Turing sm_75)",
+    "num_gpus": 4,
+    "dtype": "float16",
+    "attn_implementation": "sdpa",
+    "llm_tensor_parallel_size": 2,
+    "cp_sat_num_threads": 4,
+    "seed": 42
+  },
+  "models": {
+    "en_embed": {
+      "hf_id": "dwzhu/e5rope-base",
+      "modelscope_id": null,
+      "l_train": 512,
+      "pooling": "mean",
+      "query_prefix": "query: ",
+      "doc_prefix": "passage: ",
+      "batch_size_short": 128,
+      "batch_size_8k": 8,
+      "batch_size_16k": 4
+    },
+    "zh_embed": {
+      "hf_id": "intfloat/e5-mistral-7b-instruct",
+      "modelscope_id": "AI-ModelScope/e5-mistral-7b-instruct",
+      "l_train": 4096,
+      "pooling": "last_token",
+      "query_prefix": "Instruct: Given a corporate financial analysis query, retrieve relevant filing evidence that answers the query\nQuery: ",
+      "doc_prefix": "",
+      "batch_size_short": 16,
+      "batch_size_8k": 2,
+      "batch_size_16k": 1
+    },
+    "bge_m3": {
+      "hf_id": "BAAI/bge-m3",
+      "modelscope_id": "BAAI/bge-m3",
+      "l_train": 8192,
+      "pooling": "cls",
+      "query_prefix": "",
+      "doc_prefix": "",
+      "batch_size_short": 64,
+      "batch_size_8k": 4
+    },
+    "reranker": {
+      "hf_id": "BAAI/bge-reranker-v2-m3",
+      "modelscope_id": "BAAI/bge-reranker-v2-m3",
+      "max_length": 1024,
+      "batch_size": 32
+    },
+    "llm_reader": {
+      "hf_id": "Qwen/Qwen2.5-14B-Instruct",
+      "modelscope_id": "Qwen/Qwen2.5-14B-Instruct",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_new_tokens": 512
+    }
+  },
+  "csi": {
+    "default_target_len": 8192,
+    "rho_by_length": {
+      "4096": 0.35,
+      "8192": 0.35,
+      "16384": 0.50,
+      "32768": 0.50
+    },
+    "rho_minimax_fixed": 0.45
+  },
+  "ch4": {
+    "window_L": 8192,
+    "content_budget_ratio": 0.90,
+    "alpha_role": 0.35,
+    "beta_disc": 0.45,
+    "gamma_rel": 0.20,
+    "confounder_sim_threshold_tau_s": 0.80,
+    "field_diff_decay_rho_d": 0.35,
+    "rrf_k0": 60,
+    "non_anchor_reuse_cap_kappa_max": 2,
+    "top_semantic_neighbors": 8,
+    "top_lexical_neighbors": 8,
+    "max_confounders_per_fact": 12,
+    "role_weights": {
+      "value": 0.25,
+      "header": 0.18,
+      "period": 0.12,
+      "unit": 0.18,
+      "scope": 0.10,
+      "definition": 0.07,
+      "note": 0.04,
+      "reason": 0.04,
+      "comparison": 0.02
+    }
+  },
+  "ch5": {
+    "tau_hard": 0.80,
+    "tau_soft": 0.50,
+    "top_recall_per_channel": 100,
+    "top_coarse_docs": 50,
+    "top_blocks_expand_per_doc": 5,
+    "top_atoms_expand_per_doc": 10,
+    "max_pool_units_per_doc": 50,
+    "shared_top_confounders_H": 5,
+    "cert_budget_ratio_L_e": 0.80,
+    "lambda_0": 0.40,
+    "eta_0": 0.40,
+    "int_scale": 10000,
+    "M_plan_docs": 20,
+    "time_limit_ms": 100,
+    "stage1_time_fraction": 0.60,
+    "eval_fixed_token_budget": 512,
+    "bootstrap_samples": 10000
+  }
+}
